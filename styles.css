@@ -6,6 +6,7 @@
   --line: #303030;
   --muted: #909090;
   --text: #f4f4f0;
+  --button-brightness: 100%;
 }
 
 * {
@@ -208,6 +209,7 @@ main {
     inset 0 8px 12px rgba(255, 255, 255, 0.13),
     inset 0 -15px 18px rgba(0, 0, 0, 0.24),
     0 14px 18px rgba(var(--accent-rgb), 0.16);
+  filter: brightness(var(--button-brightness));
   transition: background 260ms ease, box-shadow 260ms ease, transform 90ms ease;
 }
 
@@ -260,6 +262,37 @@ main {
   color: #777;
   font-size: 9px;
   letter-spacing: 0.16em;
+}
+
+.points-count {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #777;
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.points-count span {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.points-count strong {
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.points-count small {
+  font-size: 8px;
+}
+
+.points-count > small {
+  letter-spacing: 0;
+  text-transform: lowercase;
 }
 
 .customizer {
@@ -342,8 +375,12 @@ main {
 
 .swatches {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-auto-rows: 40px;
+  gap: 8px;
+  max-height: 184px;
+  overflow-y: auto;
+  padding: 2px 4px 2px 2px;
 }
 
 .swatch {
@@ -368,8 +405,12 @@ main {
 
 .font-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 66px;
   gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 2px 4px 2px 2px;
 }
 
 .font-option {
@@ -387,48 +428,25 @@ main {
   font-size: 19px;
   line-height: 1;
   transition: 160ms ease;
-}
-
-.font-option:nth-child(2),
-.font-option:nth-child(7) {
-  font-family: "DM Mono", monospace;
-}
-
-.font-option:nth-child(3) {
-  font-family: "Fredoka", sans-serif;
-}
-
-.font-option:nth-child(4) {
-  font-family: "Manrope", sans-serif;
-  font-weight: 800;
-}
-
-.font-option:nth-child(5) {
-  font-family: "Montserrat", sans-serif;
-}
-
-.font-option:nth-child(6) {
-  font-family: "Playfair Display", serif;
-}
-
-.font-option:nth-child(8) {
-  font-family: "Space Grotesk", sans-serif;
-}
-
-.font-option:nth-child(9) {
-  font-family: "Ubuntu", sans-serif;
-}
-
-.font-option:nth-child(10) {
-  font-family: "Unbounded", sans-serif;
-  font-size: 16px;
+  min-width: 0;
 }
 
 .font-option span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: #777;
   font-family: "DM Mono", monospace;
   font-size: 7px;
   letter-spacing: 0.04em;
+}
+
+.font-option .font-preview {
+  color: inherit;
+  font-family: inherit;
+  font-size: 19px;
+  letter-spacing: normal;
 }
 
 .font-option:hover {
@@ -479,6 +497,38 @@ main {
   color: #666;
   font-family: "DM Mono", monospace;
   font-size: 8px;
+}
+
+.brightness-field {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #a0a0a0;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+}
+
+.brightness-field input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+}
+
+.brightness-field span {
+  width: 38px;
+  text-align: right;
+}
+
+.save-status {
+  margin: 20px 0 0;
+  color: #777;
+  font-family: "DM Mono", monospace;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+}
+
+.save-status.error {
+  color: #ff8b79;
 }
 
 @media (max-width: 900px) {
