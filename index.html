@@ -7,10 +7,6 @@
     <title>Fidget Lab</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@500&family=Fredoka:wght@600&family=Manrope:wght:wght@600;700;800&family=Montserrat:wght@700;800&family=Playfair+Display:wght:wght@700&family=Roboto:wght@700&family=Space+Grotesk:wght@600;700&family=Ubuntu:wght@700&family=Unbounded:wght@700&display=swap"
-      rel="stylesheet"
-    />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -49,6 +45,10 @@
               <span id="clickCount">0</span>
               <small>CLICKS</small>
             </div>
+            <div class="points-count" aria-live="polite">
+              <span><strong id="customPoints">0</strong><small>CUSTOM POINTS</small></span>
+              <small><span id="clicksToNextPoint">50</span> clicks to next point</small>
+            </div>
           </div>
         </section>
 
@@ -66,18 +66,7 @@
               <span>01</span>
               <h2>COLOUR</h2>
             </div>
-            <div class="swatches" id="colorOptions" role="radiogroup" aria-label="Button colour">
-              <button class="swatch active" type="button" role="radio" aria-checked="true" aria-label="Orange" data-color="#ff5c35" style="--swatch:#ff5c35"></button>
-              <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Pink" data-color="#ff4fa3" style="--swatch:#ff4fa3"></button>
-              <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Purple" data-color="#8d63ff" style="--swatch:#8d63ff"></button>
-              <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Blue" data-color="#4d86ff" style="--swatch:#4d86ff"></button>
-              <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Cyan" data-color="#39c7d8" style="--swatch:#39c7d8"></button>
-              <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Green" data-color="#65d68b" style="--swatch:#65d68b"></button>
-              <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Lime" data-color="#bedc53" style="--swatch:#bedc53"></button>
-              <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Yellow" data-color="#ffc74a" style="--swatch:#ffc74a"></button>
-              <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="Red" data-color="#ef4d58" style="--swatch:#ef4d58"></button>
-              <button class="swatch" type="button" role="radio" aria-checked="false" aria-label="White" data-color="#e8e8e8" style="--swatch:#e8e8e8"></button>
-            </div>
+            <div class="swatches" id="colorOptions" role="radiogroup" aria-label="Button colour"></div>
           </div>
 
           <div class="control-group">
@@ -85,23 +74,23 @@
               <span>02</span>
               <h2>FONT</h2>
             </div>
-            <div class="font-grid" id="fontOptions" role="radiogroup" aria-label="Button font">
-              <button class="font-option active" type="button" role="radio" aria-checked="true" data-font="Archivo Black" data-label="PRESS">Aa<span>Archivo</span></button>
-              <button class="font-option" type="button" role="radio" aria-checked="false" data-font="DM Mono" data-label="PUSH">Aa<span>Mono</span></button>
-              <button class="font-option" type="button" role="radio" aria-checked="false" data-font="Fredoka" data-label="POP">Aa<span>Fredoka</span></button>
-              <button class="font-option" type="button" role="radio" aria-checked="false" data-font="Manrope" data-label="TAP">Aa<span>Manrope</span></button>
-              <button class="font-option" type="button" role="radio" aria-checked="false" data-font="Montserrat" data-label="CLICK">Aa<span>Mont.</span></button>
-              <button class="font-option" type="button" role="radio" aria-checked="false" data-font="Playfair Display" data-label="GO">Aa<span>Playfair</span></button>
-              <button class="font-option" type="button" role="radio" aria-checked="false" data-font="Roboto" data-label="HIT">Aa<span>Roboto</span></button>
-              <button class="font-option" type="button" role="radio" aria-checked="false" data-font="Space Grotesk" data-label="SMASH">Aa<span>Space</span></button>
-              <button class="font-option" type="button" role="radio" aria-checked="false" data-font="Ubuntu" data-label="BOOP">Aa<span>Ubuntu</span></button>
-              <button class="font-option" type="button" role="radio" aria-checked="false" data-font="Unbounded" data-label="FIDGET">Aa<span>Unbounded</span></button>
+            <div class="font-grid" id="fontOptions" role="radiogroup" aria-label="Button font"></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-title">
+              <span>03</span>
+              <h2>BRIGHTNESS</h2>
             </div>
+            <label class="brightness-field">
+              <input id="brightnessInput" type="range" min="50" max="150" value="100" aria-label="Button brightness" />
+              <span id="brightnessValue">100%</span>
+            </label>
           </div>
 
           <div class="control-group text-group">
             <div class="control-title">
-              <span>03</span>
+              <span>04</span>
               <h2>TEXT</h2>
             </div>
             <label class="text-field">
@@ -109,6 +98,7 @@
               <span id="characterCount">5 / 8</span>
             </label>
           </div>
+          <p class="save-status" id="saveStatus" role="status" aria-live="polite">SAVED LOCALLY</p>
         </aside>
       </main>
     </div>
